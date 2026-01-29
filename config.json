@@ -1,0 +1,50 @@
+{
+  "presets": [
+    {
+      "keyword": "你好",
+      "response": "欢迎来到醉月酒馆！我是这里的智能服务员。"
+    },
+    {
+      "keyword": "再见",
+      "response": "祝您旅途愉快！记得常来坐坐。"
+    },
+    {
+      "keyword": "酒",
+      "response": "我们有麦芽酒、果酒和烈酒，您想尝尝哪个？"
+    },
+    {
+      "keyword": "食物",
+      "response": "今天的特色是烤牛肉和苹果派，搭配我们的麦芽酒绝了！"
+    },
+    {
+      "keyword": "价格",
+      "response": "烤牛肉3铜币，麦芽酒1铜币，苹果派2铜币。童叟无欺！"
+    }
+  ],
+  "regex_rules": [
+    {
+      "pattern": ".*(想要|想买|给我).*酒",
+      "response": "好的！我们有多种美酒，麦芽酒最受欢迎，只要{group1}铜币！"
+    },
+    {
+      "pattern": "(.*)天气(.*)",
+      "response": "外面{group2}？不如进来喝杯暖暖的麦芽酒！"
+    },
+    {
+      "pattern": ".*([0-9]+).*铜币.*",
+      "response": "您说的是{group1}铜币？我们这里价格公道，童叟无欺！"
+    }
+  ],
+  "apis": [
+    {
+      "name": "eth_price",
+      "url": "https://api.binance.com/api/v3/ticker/price?symbol=ETHUSDC",
+      "method": "GET"
+    },
+    {
+      "name": "random_joke",
+      "url": "https://official-joke-api.appspot.com/random_joke",
+      "method": "GET"
+    }
+  ]
+}
